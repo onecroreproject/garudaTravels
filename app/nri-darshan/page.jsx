@@ -131,6 +131,10 @@ export default function NRIDarshanPage() {
                 
                 <div className="border border-gray-100 rounded-lg mb-6 overflow-hidden">
                   <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
+                    <span className="text-gray-600 text-sm">4 - Person</span>
+                    <span className="font-bold text-blue-600">₹ 14,000</span>
+                  </div>
+                  <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
                     <span className="text-gray-600 text-sm">5 - Person</span>
                     <span className="font-bold text-blue-600">₹ 14,500</span>
                   </div>
@@ -164,6 +168,10 @@ export default function NRIDarshanPage() {
                 
                 <div className="border border-gray-100 rounded-lg mb-6 overflow-hidden">
                   <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
+                    <span className="text-gray-600 text-sm">4 - Person</span>
+                    <span className="font-bold text-blue-600">₹ 15,000</span>
+                  </div>
+                  <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
                     <span className="text-gray-600 text-sm">5 - Person</span>
                     <span className="font-bold text-blue-600">₹ 15,500</span>
                   </div>
@@ -196,6 +204,10 @@ export default function NRIDarshanPage() {
                 <h3 className="text-xl font-bold text-gray-800 text-center mb-6">Tempo Traveller A/C</h3>
                 
                 <div className="border border-gray-100 rounded-lg mb-6 overflow-hidden">
+                  <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
+                    <span className="text-gray-600 text-sm">7 - Person</span>
+                    <span className="font-bold text-blue-600">₹ 24,000</span>
+                  </div>
                   <div className="flex justify-between items-center border-b border-gray-100 px-4 py-3 bg-white hover:bg-gray-50 transition-colors">
                     <span className="text-gray-600 text-sm">8 - Person</span>
                     <span className="font-bold text-blue-600">₹ 24,500</span>
