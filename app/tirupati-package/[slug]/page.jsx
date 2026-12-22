@@ -8,6 +8,7 @@ import {
   Timestamp,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import {
   Accordion,
@@ -80,6 +81,30 @@ const IconMap = {
 // Generate dynamic metadata
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const metadata = await getRawMetadata({ params });
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical: `/tirupati-package/${slug}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+async function getRawMetadata({ params }) {
+  const { slug } = await params;
+
+  if (slug === "bangalore-to-tirupati-two-day") {
+    return {
+      title: "Bangalore to Tirupati Two Day Package – Relaxed & Comfortable Spiritual Tour",
+      description:
+        "Experience a peaceful and spiritually enriching journey with our Bangalore to Tirupati Two Day Package. Includes comfortable AC travel, darshan guidance, and relaxed itinerary.",
+    };
+  }
 
   // Hardcoded SEO metadata for specific packages
   if (slug === "chennai-tirupati-one-day-tour-package") {
@@ -329,6 +354,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
 
   let packageData = null;
   let error = null;
+  let isNotFound = false;
   let otherPackages = [];
 
   try {
@@ -338,19 +364,22 @@ export default async function TirupatiPackageDetailPage({ params }) {
 
     if (docSnap.exists()) {
       const rawData = docSnap.data();
-      console.log("Firestore Backend Data for", slug, ":", rawData);
-      // Convert Firebase timestamps and other complex objects to plain objects
-      packageData = {
+      if (rawData.isDeleted || rawData.deletedAt || rawData.isActive === false) {
+        isNotFound = true;
+      } else {
+        console.log("Firestore Backend Data for", slug, ":", rawData);
+        // Convert Firebase timestamps and other complex objects to plain objects
+        packageData = {
 
-        id: docSnap.id,
-        ...rawData,
-        createdAt: rawData.createdAt
-          ? rawData.createdAt.toDate().toISOString()
-          : null,
-        updatedAt: rawData.updatedAt
-          ? rawData.updatedAt.toDate().toISOString()
-          : null,
-      };
+          id: docSnap.id,
+          ...rawData,
+          createdAt: rawData.createdAt
+            ? rawData.createdAt.toDate().toISOString()
+            : null,
+          updatedAt: rawData.updatedAt
+            ? rawData.updatedAt.toDate().toISOString()
+            : null,
+        };
 
       // 2. Check if we should override with local images for specific packages
       const localPackageSlugs = [
@@ -432,8 +461,9 @@ export default async function TirupatiPackageDetailPage({ params }) {
           console.error("Failed to load local JSON for merge:", jsonError);
         }
       }
+      }
     } else {
-      error = "Package not found.";
+      isNotFound = true;
     }
 
     if (packageData) {
@@ -443,19 +473,21 @@ export default async function TirupatiPackageDetailPage({ params }) {
         where("url", "!=", slug)
       );
       const querySnapshot = await getDocs(q);
-      otherPackages = querySnapshot.docs.map((doc) => {
-        const rawData = doc.data();
-        return {
-          id: doc.id,
-          ...rawData,
-          createdAt: rawData.createdAt
-            ? rawData.createdAt.toDate().toISOString()
-            : null,
-          updatedAt: rawData.updatedAt
-            ? rawData.updatedAt.toDate().toISOString()
-            : null,
-        };
-      });
+      otherPackages = querySnapshot.docs
+        .map((doc) => {
+          const rawData = doc.data();
+          return {
+            id: doc.id,
+            ...rawData,
+            createdAt: rawData.createdAt
+              ? rawData.createdAt.toDate().toISOString()
+              : null,
+            updatedAt: rawData.updatedAt
+              ? rawData.updatedAt.toDate().toISOString()
+              : null,
+          };
+        })
+        .filter((pkg) => !pkg.isDeleted && !pkg.deletedAt && pkg.isActive !== false);
 
       // 3. Check for image overrides for "Other Packages You Might Like"
       try {
@@ -528,6 +560,10 @@ export default async function TirupatiPackageDetailPage({ params }) {
   } catch (err) {
     console.error("Error fetching package or other packages:", err);
     error = "Failed to load package details. Please try again later.";
+  }
+
+  if (isNotFound) {
+    notFound();
   }
 
 

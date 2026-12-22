@@ -9,17 +9,35 @@ export function middleware(request) {
     return NextResponse.redirect(url, 301);
   }
 
+  // Return 410 Gone for legacy WordPress search template/spam query URLs (e.g. /?s={search_term_string})
+  if (
+    request.nextUrl.searchParams.has('s') ||
+    request.nextUrl.search.includes('search_term_string')
+  ) {
+    return new NextResponse('Gone', {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
+  }
+
   const response = NextResponse.next();
-  
-  // Enable bfcache by setting appropriate cache headers
-  response.headers.set('Cache-Control', 'private, no-cache, no-store, max-age=0, must-revalidate');
-  response.headers.set('Pragma', 'no-cache');
-  response.headers.set('Expires', '0');
-  
-  // Add headers to allow bfcache
-  response.headers.set('Vary', 'Accept-Encoding, Cookie');
-  response.headers.set('x-middleware-cache', 'no-cache');
-  
+
+  // Prevent standalone indexing of legacy .jfif image assets
+  if (request.nextUrl.pathname.toLowerCase().endsWith('.jfif')) {
+    response.headers.set('X-Robots-Tag', 'noindex');
+  }
+
+  // Allow bfcache on public pages (avoid no-store), while keeping admin routes uncached
+  if (request.nextUrl.pathname.startsWith('/admin')) {
+    response.headers.set('Cache-Control', 'private, no-cache, no-store, max-age=0, must-revalidate');
+  } else {
+    response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  }
+
   return response;
 }
 

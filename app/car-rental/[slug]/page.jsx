@@ -1,5 +1,6 @@
 import { doc, getDoc, getDocs, collection, query, where } from "firebase/firestore"
 import { db } from "@/lib/firebase"
+import { notFound } from "next/navigation"
 import BookingForm from "@/components/booking-form"
 import PermitFeeSection from "@/components/permit-fee"
 import VehiclePricing from "@/components/vehicle-price"
@@ -26,6 +27,22 @@ const SEO_CONTENT_MAP = {
 
 // Generate dynamic metadata
 export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const metadata = await getRawMetadata({ params })
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical: `/car-rental/${slug}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  }
+}
+
+async function getRawMetadata({ params }) {
   const { slug } = await params
 
   if (slug === "kilometer-based-car-rental-from-chennai") {
@@ -80,6 +97,7 @@ export default async function CarRentalPage({ params }) {
 
   let packageData = null
   let error = null
+  let isNotFound = false
 
   try {
     // Fetch current package data
@@ -88,13 +106,16 @@ export default async function CarRentalPage({ params }) {
 
     if (docSnap.exists()) {
       const rawData = docSnap.data()
-      // Convert Firebase timestamps and other complex objects to plain objects
-      packageData = {
-        id: docSnap.id,
-        ...rawData,
-        createdAt: rawData.createdAt ? rawData.createdAt.toDate().toISOString() : null,
-        updatedAt: rawData.updatedAt ? rawData.updatedAt.toDate().toISOString() : null,
-      }
+      if (rawData.isDeleted || rawData.deletedAt || rawData.isActive === false) {
+        isNotFound = true
+      } else {
+        // Convert Firebase timestamps and other complex objects to plain objects
+        packageData = {
+          id: docSnap.id,
+          ...rawData,
+          createdAt: rawData.createdAt ? rawData.createdAt.toDate().toISOString() : null,
+          updatedAt: rawData.updatedAt ? rawData.updatedAt.toDate().toISOString() : null,
+        }
 
       // 2. Check if we should override with local images for specific packages
       const localPackageSlugs = ["kilometer-based-car-rental-from-chennai"];
@@ -129,12 +150,17 @@ export default async function CarRentalPage({ params }) {
           console.error("Failed to load local JSON for merge:", jsonError);
         }
       }
+      }
     } else {
-      error = "Car rental package not found."
+      isNotFound = true
     }
   } catch (err) {
     console.error("Error fetching car rental package:", err)
     error = "Failed to load car rental package details. Please try again later."
+  }
+
+  if (isNotFound) {
+    notFound()
   }
 
   if (slug === "kilometer-based-car-rental-from-chennai" && packageData) {

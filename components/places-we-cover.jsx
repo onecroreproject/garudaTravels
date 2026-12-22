@@ -1,4 +1,4 @@
-﻿// components/PlacesCoverage.jsx
+// components/PlacesCoverage.jsx
 import Image from "next/image";
 
 const places = [
@@ -14,7 +14,7 @@ const places = [
 
 const additionalCoverages = [
   { name: "Silathoranam, Tirumala Hills", image: "/places/thirumala.webp" },
-  { name: "Rock Garden", image: "/places/rock_hgarden.jfif" },
+  { name: "Rock Garden", image: "/places/rock_hgarden.webp" },
   { name: "Japali Teertham", image: "/places/Jabila_Theertham.webp" },
   { name: "Akasa Ganga", image: "/places/akasa_ganga.webp" },
   { name: "Sri Venkateshwara Museum", image: "/places/sri_venkateshvara_museum.webp" },

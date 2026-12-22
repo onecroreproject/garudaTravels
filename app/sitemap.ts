@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  const tirupatiTours = [
+  const tirupatiTours: string[] = [
     "chennai-tirupati-one-day-tour-package",
     "tirupati-two-days-package-from-chennai",
     "chennai-tirupati-car-rental-package",
@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "vellore-tirupati-one-day-tour-package",
     "vellore-to-tirupati",
     "bangalore-tirupati-darshan-tour-package",
+    "bangalore-to-tirupati-two-day",
     "kanchipuram-tirupati-one-day-tour-package",
     "kanchipuram-tirupati-two-days-tour-package",
     "tirumala-tirupati-darshan-one-day-package",

@@ -212,6 +212,16 @@ const nextConfig = withBundleAnalyzer({
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/outstation-trips-tamilnadu.php',
+        destination: '/car-rental/kilometer-based-car-rental-from-chennai',
+        permanent: true,
+      },
+      {
+        source: '/outstation-trips-tamilnadu',
+        destination: '/car-rental/kilometer-based-car-rental-from-chennai',
+        permanent: true,
+      },
     ];
   },
 
@@ -227,11 +237,38 @@ const nextConfig = withBundleAnalyzer({
         ],
       },
       {
-        source: '/(.*)',
+        source: '/places/:path*.jfif',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex',
+          },
+        ],
+      },
+      {
+        source: '/admin/:path*',
         headers: [
           {
             key: 'Cache-Control',
             value: 'private, no-cache, no-store, max-age=0, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'private, no-cache, no-store, max-age=0, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, must-revalidate',
           },
         ],
       },

@@ -7,6 +7,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { notFound } from "next/navigation";
 import BookingForm from "@/components/booking-form";
 import Link from "next/link";
 import {
@@ -338,6 +339,7 @@ export default async function TemplePackagePage({ params }) {
 
   let packageData = null;
   let error = null;
+  let isNotFound = false;
 
   try {
     // Fetch current package data
@@ -346,17 +348,20 @@ export default async function TemplePackagePage({ params }) {
 
     if (docSnap.exists()) {
       const rawData = docSnap.data();
-      // Convert Firebase timestamps and other complex objects to plain objects
-      packageData = {
-        id: docSnap.id,
-        ...rawData,
-        createdAt: rawData.createdAt
-          ? rawData.createdAt.toDate().toISOString()
-          : null,
-        updatedAt: rawData.updatedAt
-          ? rawData.updatedAt.toDate().toISOString()
-          : null,
-      };
+      if (rawData.isDeleted || rawData.deletedAt || rawData.isActive === false) {
+        isNotFound = true;
+      } else {
+        // Convert Firebase timestamps and other complex objects to plain objects
+        packageData = {
+          id: docSnap.id,
+          ...rawData,
+          createdAt: rawData.createdAt
+            ? rawData.createdAt.toDate().toISOString()
+            : null,
+          updatedAt: rawData.updatedAt
+            ? rawData.updatedAt.toDate().toISOString()
+            : null,
+        };
 
       // 2. Check if we should override with local data for specific packages
       const localPackageSlugs = [
@@ -400,12 +405,17 @@ export default async function TemplePackagePage({ params }) {
           console.error("Failed to load local JSON for merge:", jsonError);
         }
       }
+      }
     } else {
-      error = "Temple package not found or inactive.";
+      isNotFound = true;
     }
   } catch (err) {
     console.error("Error fetching temple package:", err);
     error = "Failed to load temple package details. Please try again later.";
+  }
+
+  if (isNotFound) {
+    notFound();
   }
 
   const slugsToLog = [
