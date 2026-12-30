@@ -146,6 +146,7 @@ export default function AboutClient() {
                   <Image
                     src="/images/balaji.png?height=600&width=600" // Placeholder for the main image
                     alt="Travelers exploring"
+                    title="Travelers exploring"
                     width={500}
                     height={500}
                     priority
@@ -166,6 +167,7 @@ export default function AboutClient() {
             <Image
               src="/images/balaji.png?height=600&width=600" // Placeholder for the main image
               alt="Travelers exploring"
+              title="Travelers exploring"
               width={600}
               height={600}
               className="rounded-lg object-cover w-full max-w-md lg:max-w-full h-auto shadow-lg"

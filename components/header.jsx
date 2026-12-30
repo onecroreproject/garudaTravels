@@ -181,6 +181,7 @@ export function Header() {
                 <img
                   src="/header-logo.png"
                   alt="Garuda Tours Logo"
+                  title="Garuda Tours Logo"
                   className="h-28 md:h-36 lg:h-40 w-auto object-contain relative transform transition-transform duration-300 group-hover:scale-105"
                 />
               </a>

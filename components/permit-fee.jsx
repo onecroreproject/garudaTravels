@@ -68,6 +68,7 @@ export default function PermitFeeSection() {
               <Image
                 src={vehiclePermits[0].image || "/placeholder.webp"}
                 alt={vehiclePermits[0].title}
+                title={vehiclePermits[0].title}
                 width={150}
                 height={100}
                 className="rounded-lg object-cover flex-shrink-0"
@@ -90,6 +91,7 @@ export default function PermitFeeSection() {
               <Image
                 src={vehiclePermits[1].image || "/placeholder.webp"}
                 alt={vehiclePermits[1].title}
+                title={vehiclePermits[1].title}
                 width={150}
                 height={100}
                 className="rounded-lg object-cover flex-shrink-0"
@@ -128,6 +130,7 @@ export default function PermitFeeSection() {
               <Image
                 src={vehiclePermits[2].image || "/placeholder.webp"}
                 alt={vehiclePermits[2].title}
+                title={vehiclePermits[2].title}
                 width={150}
                 height={100}
                 className="rounded-lg object-cover flex-shrink-0"
@@ -150,6 +153,7 @@ export default function PermitFeeSection() {
               <Image
                 src={vehiclePermits[3].image || "/placeholder.webp"}
                 alt={vehiclePermits[3].title}
+                title={vehiclePermits[3].title}
                 width={150}
                 height={100}
                 className="rounded-lg object-cover flex-shrink-0"

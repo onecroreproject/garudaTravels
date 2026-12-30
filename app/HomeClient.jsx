@@ -179,6 +179,7 @@ export default function HomeClient() {
                       <Image
                         src="/A._P._J._Abdul_Kalam.webp"
                         alt="Dr. APJ Abdul Kalam"
+                        title="Dr. APJ Abdul Kalam"
                         width={96}
                         height={96}
                         className="w-full h-full object-cover"
@@ -214,6 +215,7 @@ export default function HomeClient() {
                       <Image
                         src="/vijakannth.webp"
                         alt="Vijayakanth"
+                        title="Vijayakanth"
                         width={96}
                         height={96}
                         className="w-full h-full object-cover"
@@ -250,6 +252,7 @@ export default function HomeClient() {
                       <Image
                         src="/kamarajar.webp"
                         alt="K. Kamaraj"
+                        title="K. Kamaraj"
                         width={96}
                         height={96}
                         className="w-full h-full object-cover"
@@ -363,6 +366,7 @@ export default function HomeClient() {
                     <Image
                       src="/images/about.webp"
                       alt="About Garuda Tours"
+                      title="About Garuda Tours"
                       width={800}
                       height={600}
                       className="rounded-lg w-full h-auto object-cover"
@@ -392,6 +396,7 @@ export default function HomeClient() {
                     <Image
                       src="/images/6.png"
                       alt="One-Day Tirupati Package"
+                      title="One-Day Tirupati Package"
                       width={800}
                       height={600}
                       className="rounded-lg w-full h-auto object-cover"
@@ -535,6 +540,7 @@ export default function HomeClient() {
                     <Image
                       src="/images/4.png"
                       alt="Two-Day Tirupati Package"
+                      title="Two-Day Tirupati Package"
                       width={800}
                       height={600}
                       className="rounded-lg w-full h-auto object-cover"
@@ -568,6 +574,7 @@ export default function HomeClient() {
                     <Image
                       src="/images/5.png"
                       alt="Car Rental Package"
+                      title="Car Rental Package"
                       width={800}
                       height={600}
                       className="rounded-lg w-full h-auto object-cover"
@@ -711,6 +718,7 @@ export default function HomeClient() {
                     <Image
                       src="/images/1.webp"
                       alt="Temple Tour Packages"
+                      title="Temple Tour Packages"
                       width={800}
                       height={600}
                       className="rounded-lg w-full h-auto object-cover shadow-lg"

@@ -45,6 +45,7 @@ export default function VehicleFeatures() {
                         <Image
                           src={vehicle.src || "/placeholder.webp"}
                           alt={vehicle.alt}
+                          title={vehicle.alt}
                           width={450}
                           height={300}
                           className="w-full h-24 sm:h-32 lg:h-40 object-cover transition-transform duration-500 group-hover:scale-110"
@@ -85,6 +86,7 @@ export default function VehicleFeatures() {
                         <Image
                           src={vehicle.src || "/placeholder.webp"}
                           alt={vehicle.alt}
+                          title={vehicle.alt}
                           width={450}
                           height={300}
                           className="w-full h-24 sm:h-32 lg:h-40 object-cover transition-transform duration-500 group-hover:scale-110"

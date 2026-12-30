@@ -163,6 +163,7 @@ export default async function BlogDetailPage({ params }) {
                             <img
                                 src={post.image || "https://images.unsplash.com/photo-1544013182-442cfec4906a?q=80&w=2069&auto=format&fit=crop"}
                                 alt={post.title}
+                                title={post.title}
                                 className="w-full h-full object-cover rounded-lg"
                             />
                         </div>
@@ -214,6 +215,7 @@ export default async function BlogDetailPage({ params }) {
                                                 <img
                                                     src={related.image || "https://images.unsplash.com/photo-1544013182-442cfec4906a?q=80&w=2069&auto=format&fit=crop"}
                                                     alt={related.title}
+                                                    title={related.title}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                                 />
                                             </div>

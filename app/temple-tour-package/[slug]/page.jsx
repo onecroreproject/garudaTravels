@@ -1,3 +1,4 @@
+import { PAGE_KEYWORDS } from "@/lib/seo-keywords"
 import {
   doc,
   getDoc,
@@ -52,6 +53,7 @@ export async function generateMetadata({ params }) {
   
   return {
     ...metadata,
+    keywords: PAGE_KEYWORDS[`/temple-tour-package/${slug}`] || metadata.keywords,
     alternates: {
       canonical: `/temple-tour-package/${slug}`,
     },
@@ -597,6 +599,7 @@ export default async function TemplePackagePage({ params }) {
                           "/images/2.webp"
                         }
                         alt={packageData.title || "Tour Package"}
+                        title={packageData.title || "Tour Package"}
                         fill
                         sizes="(max-width: 1024px) 100vw, 1000px"
                         className="rounded-lg shadow-lg object-cover"
@@ -612,6 +615,7 @@ export default async function TemplePackagePage({ params }) {
               <img
                 src="/images/2.webp" // static image path
                 alt="Tour Package"
+                title={packageData.title || "Tour Package"}
                 className="rounded-lg shadow-lg w-full max-w-md object-cover"
               />
             </div> */}
@@ -657,6 +661,7 @@ export default async function TemplePackagePage({ params }) {
                         "/placeholder.webp?height=600&width=1200&query=temple tour"
                       }
                       alt={`${packageData.title} - Main Image`}
+                      title={`${packageData.title} - Main Image`}
                       fill
                       className="object-cover rounded-lg transition-transform duration-500 hover:scale-105"
                       priority
@@ -677,6 +682,7 @@ export default async function TemplePackagePage({ params }) {
                         <img
                           src={image || "/placeholder.webp"}
                           alt={`Thumbnail ${index + 1}`}
+                          title={`${packageData.title} - Photo ${index + 1}`}
                           className="w-20 h-16 object-cover"
                         />
                       </div>
@@ -772,6 +778,7 @@ export default async function TemplePackagePage({ params }) {
                               <img
                                 src={temple.imageUrl || "/placeholder.webp"}
                                 alt={temple.name}
+                                title={temple.name}
                                 className="w-full h-full object-cover rounded-lg"
                               />
                             </div>

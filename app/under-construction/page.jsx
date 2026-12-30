@@ -10,6 +10,7 @@ export default function UnderConstructionPage() {
           <Image
             src="/images/balaji.webp?height=200&width=200"
             alt="Under Construction"
+            title="Under Construction"
             fill
             style={{ objectFit: "contain" }}
             className="animate-bounce-slow"

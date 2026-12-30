@@ -61,7 +61,10 @@ export default function HeroSlider() {
   
   return (
     <section className="relative h-[450px] md:h-[550px] lg:h-[640px] overflow-hidden">
-      {slides.map((slide, index) => (
+      {slides.map((slide, index) => {
+        // Only the first slide is the page H1; the rest are H2 (one H1 per page)
+        const Heading = index === 0 ? "h1" : "h2"
+        return (
         <div
           key={slide.id}
           className={`absolute inset-0 transition-opacity duration-1000 ${
@@ -72,6 +75,7 @@ export default function HeroSlider() {
           <Image
             src={slide.image}
             alt={slide.title}
+            title={slide.title}
              fill
              priority   
              sizes="100vw"
@@ -86,11 +90,11 @@ export default function HeroSlider() {
             <div className="relative z-10 flex items-center justify-center h-full">
               <div className="text-center text-white px-4 max-w-5xl">
           
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight drop-shadow-2xl">
+                <Heading className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight drop-shadow-2xl">
                   <span className="bg-gradient-to-r from-yellow-300 via-orange-300 to-yellow-300 bg-clip-text text-transparent drop-shadow-lg">
                     { slide.title}
                   </span>
-                </h1>
+                </Heading>
                 <p className="text-base md:text-lg lg:text-xl mb-8 leading-relaxed opacity-95 drop-shadow-md max-w-3xl mx-auto font-light">
                   {slide.description}
                 </p>
@@ -108,7 +112,8 @@ export default function HeroSlider() {
             </div>
           </div>
         </div>
-      ))}
+        )
+      })}
 
       {/* Navigation Arrows */}
       <button

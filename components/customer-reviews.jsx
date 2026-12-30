@@ -64,6 +64,7 @@ export default function CustomerReviews() {
                 <Image
                   src={review.avatar || "/placeholder.webp"}
                   alt={review.name}
+                  title={review.name}
                   width={64}
                   height={64}
                   className="w-16 h-16 rounded-full object-cover" // Image itself is a smaller circle inside the larger one
@@ -84,6 +85,7 @@ export default function CustomerReviews() {
                 <Image
                   src={review.avatar || "/placeholder.webp"}
                   alt={review.name}
+                  title={review.name}
                   width={50}
                   height={50}
                   className="w-10 h-10 rounded-full object-cover border border-gray-300"

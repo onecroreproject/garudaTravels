@@ -35,6 +35,7 @@ export default function BlogListPage() {
                                     <img
                                         src={post.image || "https://images.unsplash.com/photo-1544013182-442cfec4906a?q=80&w=2069&auto=format&fit=crop"}
                                         alt={post.title}
+                                        title={post.title}
                                         className="w-full h-full object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-500"
                                     />
                                     <div className="absolute top-3 left-3 bg-blue-600 text-white text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-md">

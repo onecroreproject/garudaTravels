@@ -96,6 +96,7 @@ export default function TourPackages() {
                 <Image
                   src={pkg.image}
                   alt={pkg.name}
+                  title={pkg.name}
                   width={400}
                   height={300}
                   quality={75}

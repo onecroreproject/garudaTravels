@@ -1,3 +1,4 @@
+import { PAGE_KEYWORDS } from "@/lib/seo-keywords"
 import {
   doc,
   getDoc,
@@ -85,6 +86,7 @@ export async function generateMetadata({ params }) {
 
   return {
     ...metadata,
+    keywords: PAGE_KEYWORDS[`/tirupati-package/${slug}`] || metadata.keywords,
     alternates: {
       canonical: `/tirupati-package/${slug}`,
     },
@@ -619,6 +621,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                             car.carName
                           }
                           alt={car.carName}
+                          title={car.carName}
                           fill
                           priority
                           className="object-cover rounded-t-lg"
@@ -835,6 +838,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                                     "/placeholder.svg?height=200&width=300&query=Car"
                                   }
                                   alt={car.name || "Car"}
+                                  title={car.name || "Car"}
                                   fill
                                   className="object-cover rounded-t-lg"
                                 />
@@ -1288,6 +1292,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src={item.imageUrl || "/placeholder.svg?height=200&width=300&query=sightseeing place"}
                       alt={item.text}
+                      title={item.text}
                       fill
                       style={{ objectFit: "cover" }}
                       className="transition-transform duration-300 hover:scale-105"
@@ -1332,6 +1337,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                                   "/placeholder.svg"
                                 }
                                 alt="Female dress code example"
+                                title="Female dress code example"
                                 fill
                                 style={{ objectFit: "contain" }}
                                 className="transition-transform duration-300 hover:scale-105"
@@ -1357,6 +1363,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                                   "/placeholder.svg"
                                 }
                                 alt="Male dress code example"
+                                title="Male dress code example"
                                 fill
                                 style={{ objectFit: "contain" }}
                                 className="transition-transform duration-300 hover:scale-105"
@@ -1440,6 +1447,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/images/food/delcious-food.webp"
                       alt="Breakfast"
+                      title="Breakfast"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1456,6 +1464,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/images/food/delcious-lunch.png"
                       alt="Lunch"
+                      title="Lunch"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1472,6 +1481,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/images/food/dharsan-ticket.webp"
                       alt="Darshan Ticket"
+                      title="Darshan Ticket"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1488,6 +1498,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/images/food/driver-and-guide.webp"
                       alt="Driver & Guide"
+                      title="Driver & Guide"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1507,6 +1518,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/fuel.png"
                       alt="Fuel Expenses"
+                      title="Fuel Expenses"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1523,6 +1535,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/toll.png"
                       alt="Toll & Permit"
+                      title="Toll & Permit"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1539,6 +1552,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/images/food/driver-and-guide.webp"
                       alt="Driver & Guide"
+                      title="Driver & Guide"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1555,6 +1569,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                     <Image
                       src="/satinse.png"
                       alt="Sanitised Cab"
+                      title="Sanitised Cab"
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 50vw, 25vw"
@@ -1699,6 +1714,9 @@ export default async function TirupatiPackageDetailPage({ params }) {
                                         alt={
                                           section.contentTitle || "Section image"
                                         }
+                                        title={
+                                          section.contentTitle || "Section image"
+                                        }
                                         fill
                                         style={{ objectFit: "cover" }}
                                         className="transition-transform duration-500 group-hover:scale-110"
@@ -1746,6 +1764,7 @@ export default async function TirupatiPackageDetailPage({ params }) {
                               (pkg.images?.[0] || "/images/city/free.webp").toLowerCase().replace(/[ –—,]+/g, '-').replace(/-+/g, '-').trim('-')
                             }
                             alt={pkg.title}
+                            title={pkg.title}
                             fill
                             style={{ objectFit: "cover" }}
                             className="transition-transform duration-500 group-hover:scale-110 rounded-t-lg"

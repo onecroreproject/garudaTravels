@@ -1,3 +1,4 @@
+import { PAGE_KEYWORDS } from "@/lib/seo-keywords"
 import { doc, getDoc, getDocs, collection, query, where } from "firebase/firestore"
 import { db } from "@/lib/firebase"
 import { notFound } from "next/navigation"
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }) {
 
   return {
     ...metadata,
+    keywords: PAGE_KEYWORDS[`/car-rental/${slug}`] || metadata.keywords,
     alternates: {
       canonical: `/car-rental/${slug}`,
     },
@@ -255,6 +257,7 @@ export default async function CarRentalPage({ params }) {
                   <img
                     src={packageData.images?.[0] || "/placeholder.webp?height=400&width=600&query=car rental service"}
                     alt={packageData.title}
+                    title={packageData.title}
                     className="rounded-xl shadow-lg w-full h-auto object-contain"
                   />
                 </div>
@@ -305,6 +308,7 @@ export default async function CarRentalPage({ params }) {
                           <img
                             src={car.image || car.imageUrl}
                             alt={car.name}
+                            title={car.name}
                             className="w-full h-full object-cover rounded-lg transition-transform duration-300 md:hover:scale-110" />
                           {/* Rating Badge */}
                           {car.rating && (
@@ -516,6 +520,7 @@ export default async function CarRentalPage({ params }) {
                         <img
                           src={section.imageUrl || "/placeholder.webp"}
                           alt={section.contentTitle || `Section ${index + 1}`}
+                          title={section.contentTitle || `Section ${index + 1}`}
                           className="rounded-lg shadow-lg w-full h-auto object-cover"
                         />
                       </div>

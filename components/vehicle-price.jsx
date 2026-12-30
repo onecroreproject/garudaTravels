@@ -113,6 +113,7 @@ function VehicleCard({ vehicle }) {
         <Image
           src={vehicle.image}
           alt={vehicle.name}
+          title={vehicle.name}
           fill
           className="object-cover rounded-lg transition-transform duration-300 hover:scale-105"
           priority

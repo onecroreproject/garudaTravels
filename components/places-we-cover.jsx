@@ -34,6 +34,7 @@ function Card({ name, image, extra }) {
       <Image
         src={image}
         alt={name}
+        title={name}
         width={400}
         height={250}
         className="w-full h-48 object-cover rounded-lg"

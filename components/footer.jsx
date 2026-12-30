@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Company Info */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <img src="/footer-logo.webp" alt="Logo" className="h-6 md:h-8 lg:h-10 w-auto" />
+          <img src="/footer-logo.webp" alt="Logo" title="Logo" className="h-6 md:h-8 lg:h-10 w-auto" />
           <p className="mb-6 text-sm leading-relaxed mt-4">
             Garuda Tours and Travels offers trusted Chennai to Tirupati packages, VIP darshan trips, and temple tour packages with comfort, care, and devotion.
           </p>
@@ -175,6 +175,7 @@ export default function Footer() {
               <Image
                 src="/dlk.png"
                 alt="DLK Technologies Logo"
+                title="DLK Technologies Logo"
                 width={40}
                 height={40}
                 className="object-contain w-auto h-4 group-hover:scale-105 transition-transform duration-300"
@@ -210,6 +211,7 @@ export default function Footer() {
                 <Image
                   src="/images/phone-icon-3d.png"
                   alt="Call"
+                  title="Call"
                   fill
                   className="object-contain"
                 />
@@ -248,6 +250,7 @@ export default function Footer() {
                 <Image
                   src="/images/whatsapp-icon.png"
                   alt="WhatsApp"
+                  title="WhatsApp"
                   fill
                   className="object-contain"
                 />

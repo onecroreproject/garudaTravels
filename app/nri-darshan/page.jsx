@@ -1,3 +1,4 @@
+import { PAGE_KEYWORDS } from "@/lib/seo-keywords"
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -14,6 +15,7 @@ export const metadata = {
   title: "NRI Darshan Tirumala | Special Darshan for NRIs - Garuda Travels",
   description:
     "Experience a seamless spiritual journey with our exclusive NRI Darshan packages. Dedicated Supadam entry, transport, and expert guidance for overseas devotees.",
+  keywords: PAGE_KEYWORDS["/nri-darshan"],
   alternates: {
     canonical: "/nri-darshan",
   },
@@ -53,6 +55,7 @@ export default function NRIDarshanPage() {
                   <Image
                     src="/images/nri-hero.webp"
                     alt="NRI Darshan Tirumala"
+                    title="NRI Darshan Tirumala"
                     fill
                     priority
                     unoptimized
@@ -87,7 +90,7 @@ export default function NRIDarshanPage() {
             {/* Dzire / Etios */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-100">
               <div className="relative w-full h-48 sm:h-56 bg-[#e9ebed]">
-                <Image src="/cars/etios.webp.png" alt="Dzire / Etios" fill className="object-cover transition-transform duration-300 hover:scale-105" />
+                <Image src="/cars/etios.webp.png" alt="Dzire / Etios" title="Dzire / Etios" fill className="object-cover transition-transform duration-300 hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-800 text-center mb-6">Dezire / Etios A/C</h3>
@@ -124,7 +127,7 @@ export default function NRIDarshanPage() {
             {/* Innova */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-100">
               <div className="relative w-full h-48 sm:h-56 bg-[#e9ebed]">
-                <Image src="/cars/innova.png" alt="Innova" fill className="object-cover transition-transform duration-300 hover:scale-105" />
+                <Image src="/cars/innova.png" alt="Innova" title="Innova" fill className="object-cover transition-transform duration-300 hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-800 text-center mb-6">Innova A/C</h3>
@@ -161,7 +164,7 @@ export default function NRIDarshanPage() {
             {/* Innova Crysta */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-100 relative">
               <div className="relative w-full h-48 sm:h-56 bg-[#e9ebed]">
-                <Image src="/cars/crysta.png" alt="Innova Crysta" fill className="object-cover transition-transform duration-300 hover:scale-105" />
+                <Image src="/cars/crysta.png" alt="Innova Crysta" title="Innova Crysta" fill className="object-cover transition-transform duration-300 hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-800 text-center mb-6">Innova Crysta A/C</h3>
@@ -198,7 +201,7 @@ export default function NRIDarshanPage() {
             {/* Tempo Traveller */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-100">
               <div className="relative w-full h-48 sm:h-56 bg-[#e9ebed]">
-                <Image src="/cars/tempo.png" alt="Tempo Traveller" fill className="object-cover transition-transform duration-300 hover:scale-105" />
+                <Image src="/cars/tempo.png" alt="Tempo Traveller" title="Tempo Traveller" fill className="object-cover transition-transform duration-300 hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-800 text-center mb-6">Tempo Traveller A/C</h3>
@@ -254,7 +257,7 @@ export default function NRIDarshanPage() {
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             <div className="bg-white rounded-2xl p-6 shadow-lg border-t-4 border-blue-500 hover:shadow-xl transition-shadow">
               <div className="relative h-64 w-full mb-6 rounded-xl overflow-hidden">
-                <Image src="/images/nri-passport.webp" alt="Valid Passport Requirement" fill className="object-cover" />
+                <Image src="/images/nri-passport.webp" alt="Valid Passport Requirement" title="Valid Passport Requirement" fill className="object-cover" />
               </div>
               <h3 className="text-2xl font-bold text-gray-800 mb-3 text-center">Valid Passport</h3>
               <p className="text-gray-600 text-center leading-relaxed">
@@ -264,7 +267,7 @@ export default function NRIDarshanPage() {
             
             <div className="bg-white rounded-2xl p-6 shadow-lg border-t-4 border-purple-500 hover:shadow-xl transition-shadow">
               <div className="relative h-64 w-full mb-6 rounded-xl overflow-hidden">
-                <Image src="/images/nri-ocr.webp" alt="NRI Status Proof" fill className="object-cover" />
+                <Image src="/images/nri-ocr.webp" alt="NRI Status Proof" title="NRI Status Proof" fill className="object-cover" />
               </div>
               <h3 className="text-2xl font-bold text-gray-800 mb-3 text-center">Proof of NRI Status</h3>
               <p className="text-gray-600 text-center leading-relaxed">
@@ -287,7 +290,7 @@ export default function NRIDarshanPage() {
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               <div className="bg-blue-50 rounded-2xl p-6 flex flex-col items-center text-center shadow-md">
                 <div className="relative h-48 w-48 mb-4 rounded-full overflow-hidden shadow-inner border-4 border-white">
-                  <Image src="/images/nri-male.webp" alt="Male Dress Code" fill className="object-contain bg-white" />
+                  <Image src="/images/nri-male.webp" alt="Male Dress Code" title="Male Dress Code" fill className="object-contain bg-white" />
                 </div>
                 <h3 className="text-xl font-bold text-blue-900 mb-2">Gentlemen</h3>
                 <p className="text-blue-800 font-medium">Dhoti, Kurta-Pajama, or Formal Shirt with Pancha.</p>
@@ -296,7 +299,7 @@ export default function NRIDarshanPage() {
 
               <div className="bg-pink-50 rounded-2xl p-6 flex flex-col items-center text-center shadow-md">
                 <div className="relative h-48 w-48 mb-4 rounded-full overflow-hidden shadow-inner border-4 border-white">
-                  <Image src="/images/nri-female.webp" alt="Female Dress Code" fill className="object-contain bg-white" />
+                  <Image src="/images/nri-female.webp" alt="Female Dress Code" title="Female Dress Code" fill className="object-contain bg-white" />
                 </div>
                 <h3 className="text-xl font-bold text-pink-900 mb-2">Ladies</h3>
                 <p className="text-pink-800 font-medium">Saree, Half-Saree, or Chudidar/Salwar Kameez with Dupatta.</p>
