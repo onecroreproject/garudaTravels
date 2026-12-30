@@ -12,7 +12,8 @@ export async function generateMetadata({ params }) {
     if (!post) return { title: "Blog Not Found" }
 
     return {
-        title: post.metaTitle ? `${post.metaTitle} | Garuda Tours & Travels` : `${post.title} | Garuda Tours & Travels`,
+        // Don't repeat the brand when the meta title already includes it
+        title: /Garuda Tours/.test(post.metaTitle || "") ? post.metaTitle : `${post.metaTitle || post.title} | Garuda Tours & Travels`,
         description: post.metaDescription || post.excerpt,
         keywords: post.keyword || undefined,
         alternates: {
